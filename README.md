@@ -103,6 +103,6 @@ These repositories publish the task statement, practice material and starter. Re
 - Check important calculations against an independent formulation.
 - Document uncertainty and distinguish computational checks from biological or clinical validation.
 
-The repositories use public research data or explicitly synthetic examples. Each README describes reproducibility, attribution, execution status and limitations. Project-specific AI assistance is disclosed where applicable.
+The repositories use public research data or explicitly synthetic examples. Each README describes reproducibility, attribution, execution status and limitations.
 
 <sub>Banner: cell positions and types from [Schürch et al.](https://doi.org/10.17632/mpjzbtfgfr.1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and redrawn as a map of region 49A. `scripts/make_assets.py` draws the banner, chart and cards from the projects' published result files.</sub>
