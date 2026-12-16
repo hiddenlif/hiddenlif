@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 258" width="410" height="258" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">RNA-seq Analysis</title><desc id="d">With shuffled labels, choosing genes on all samples scores 57.1%. Choosing them inside each fold scores 1.1%. Chance is 3.6%.</desc>
+<rect x="0.5" y="0.5" width="409" height="249" rx="10" fill="#f6f7f9" stroke="#d9dde3"/>
+<text x="22.0" y="34.0" font-size="13" fill="#5b6472" text-anchor="start" font-weight="600">RNA-seq Analysis</text>
+<text x="22.0" y="62.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Choosing genes too early gave</text>
+<text x="22.0" y="84.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">57% accuracy on random labels</text>
+<text x="22.0" y="232.0" font-size="12" fill="#5b6472" text-anchor="start" font-weight="400">112 samples, 4 donors, 20 label shuffles, public data</text>
+<text x="22.0" y="112.0" font-size="12" fill="#5b6472" text-anchor="start" font-weight="400">Genes chosen on all samples first</text>
+<path d="M22.0 118.0h259.5a4.0 4.0 0 0 1 4.0 4.0v4.0a4.0 4.0 0 0 1 -4.0 4.0h-259.5z" fill="#e0601f"/>
+<text x="293.5" y="128.5" font-size="13" fill="#191919" text-anchor="start" font-weight="600">57.1%</text>
+<text x="22.0" y="148.0" font-size="12" fill="#5b6472" text-anchor="start" font-weight="400">Genes chosen inside each fold</text>
+<path d="M22.0 154.0h2.5a2.5 2.5 0 0 1 2.5 2.5v7.1a2.5 2.5 0 0 1 -2.5 2.5h-2.5z" fill="#257de0"/>
+<text x="34.9" y="164.5" font-size="13" fill="#191919" text-anchor="start" font-weight="600">1.1%</text>
+<text x="22.0" y="184.0" font-size="12" fill="#5b6472" text-anchor="start" font-weight="400">Chance</text>
+<path d="M22.0 190.0h12.5a4.0 4.0 0 0 1 4.0 4.0v4.0a4.0 4.0 0 0 1 -4.0 4.0h-12.5z" fill="#98a1ae"/>
+<text x="46.5" y="200.5" font-size="13" fill="#191919" text-anchor="start" font-weight="600">3.6%</text>
+</svg>

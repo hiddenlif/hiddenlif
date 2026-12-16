@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 258" width="410" height="258" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Quality Record Bench</title><desc id="d">Always answering HOLD gets 9 of 12 decisions right and 0 of 12 cases fully right.</desc>
+<rect x="0.5" y="0.5" width="409" height="249" rx="10" fill="#0b1524" stroke="#2b3a50"/>
+<text x="22.0" y="34.0" font-size="13" fill="#a9b8cc" text-anchor="start" font-weight="600">Quality Record Bench</text>
+<text x="22.0" y="62.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">One fixed answer looked right</text>
+<text x="22.0" y="84.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">until it had to show evidence</text>
+<text x="22.0" y="232.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">12 synthetic cases, always answering HOLD</text>
+<text x="22.0" y="118.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">Right decision</text>
+<circle cx="30.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="53.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="76.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="99.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="122.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="145.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="168.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="191.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="214.0" cy="136.0" r="7" fill="#e76624"/>
+<circle cx="237.0" cy="136.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="260.0" cy="136.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="283.0" cy="136.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<text x="312.0" y="141.0" font-size="15" fill="#ffffff" text-anchor="start" font-weight="650">9 of 12</text>
+<text x="22.0" y="170.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">Right decision with the right evidence</text>
+<circle cx="30.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="53.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="76.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="99.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="122.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="145.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="168.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="191.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="214.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="237.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="260.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<circle cx="283.0" cy="188.0" r="6" fill="none" stroke="#6b7c94" stroke-width="2"/>
+<text x="312.0" y="193.0" font-size="15" fill="#ffffff" text-anchor="start" font-weight="650">0 of 12</text>
+</svg>

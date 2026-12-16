@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 258" width="410" height="258" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Virtual Lab: spatial tumor atlas</title><desc id="d">CD8-high cells near tumor: 71% measured, 92% after reconstruction.</desc>
+<rect x="0.5" y="0.5" width="409" height="249" rx="10" fill="#0b1524" stroke="#2b3a50"/>
+<text x="22.0" y="34.0" font-size="13" fill="#a9b8cc" text-anchor="start" font-weight="600">Virtual Lab: spatial tumor atlas</text>
+<text x="22.0" y="62.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">Rebuilding a hidden protein signal</text>
+<text x="22.0" y="84.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">moved the biological answer</text>
+<text x="22.0" y="232.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">Patient 35, a failure case kept on purpose. Public data</text>
+<text x="22.0" y="116.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">CD8-high cells that sit near tumor</text>
+<line x1="22.0" y1="164.0" x2="352.0" y2="164.0" stroke="#22314a" stroke-width="4"/>
+<line x1="257.7" y1="164.0" x2="326.6" y2="164.0" stroke="#e76624" stroke-width="4"/>
+<circle cx="257.7" cy="164.0" r="8" fill="#338ced"/>
+<circle cx="326.6" cy="164.0" r="8" fill="#e76624"/>
+<text x="257.7" y="146.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">71%</text>
+<text x="326.6" y="146.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">92%</text>
+<text x="257.7" y="190.0" font-size="12" fill="#a9b8cc" text-anchor="middle" font-weight="400">Measured</text>
+<text x="326.6" y="190.0" font-size="12" fill="#a9b8cc" text-anchor="middle" font-weight="400">Rebuilt</text>
+<text x="22.0" y="190.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">0%</text>
+</svg>

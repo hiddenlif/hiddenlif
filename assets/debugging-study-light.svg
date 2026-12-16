@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">RL environment study</title><desc id="d">Correct diagnoses: Best fixed set of three tests 56.4 percent; Learned policies, three seeds 79.8 to 81.2 percent; Adaptive decision tree 81.2 percent</desc>
+<rect x="0.5" y="0.5" width="839" height="209" rx="10" fill="#f6f7f9" stroke="#d9dde3"/>
+<text x="26.0" y="36.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Learned policies beat every fixed test set and came close to the decision tree</text>
+<text x="26.0" y="58.0" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Correct diagnoses on the same 12,288 held-out episodes</text>
+<text x="236.0" y="99.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Best fixed set of three tests</text>
+<path d="M250.0 84.0h244.2a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-244.2z" fill="#98a1ae"/>
+<text x="508.2" y="99.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">56.4%</text>
+<text x="236.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Learned policies, three seeds</text>
+<path d="M250.0 122.0h347.1a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-347.1z" fill="#257de0"/>
+<line x1="601.1" y1="132.0" x2="607.3" y2="132.0" stroke="#191919" stroke-width="2"/>
+<text x="617.3" y="137.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">79.8% to 81.2%</text>
+<text x="236.0" y="175.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Adaptive decision tree</text>
+<path d="M250.0 160.0h353.3a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-353.3z" fill="#98a1ae"/>
+<text x="617.3" y="175.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">81.2%</text>
+</svg>

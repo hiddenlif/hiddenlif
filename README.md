@@ -1,11 +1,21 @@
-# Kalif Shear
-
-### Cell therapy, scientific Python and AI evaluation
+<img src="assets/banner.svg" alt="Kalif Shear. Cell therapy, scientific Python and AI evaluation. Beside the name, a map of real cells from a colorectal tumor." width="100%">
 
 I build tools that help scientists work with reliable data and defensible results. My background spans CAR-T and iPSC-derived cell therapies, flow cytometry, analytical development, QC/QA and scientific workflow automation. I also create and review scientific and software tasks for AI evaluation.
 
 My work connects experimental judgment with reproducible analysis: define the question, preserve the evidence, test plausible alternatives and explain what the result supports.
 
+## Selected results
+
+Each card opens its project.
+
+<p align="center">
+  <a href="https://github.com/hiddenlif/GeneExpressionModels"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/gene-expression-dark.svg"><img src="assets/gene-expression-light.svg" alt="Gene Expression Models: similar AUROC, but one model called no tumor ER-positive" width="410"></picture></a>
+  <a href="https://github.com/hiddenlif/RNASeqAnalysis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rna-seq-dark.svg"><img src="assets/rna-seq-light.svg" alt="RNA-seq Analysis: choosing genes too early gave 57% accuracy on random labels" width="410"></picture></a>
+  <a href="https://github.com/hiddenlif/QualityRecordBench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quality-records-dark.svg"><img src="assets/quality-records-light.svg" alt="Quality Record Bench: one fixed answer got 9 of 12 decisions right and 0 of 12 cases fully right" width="410"></picture></a>
+  <a href="https://github.com/hiddenlif/LabDataReconciliation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-data-dark.svg"><img src="assets/lab-data-light.svg" alt="Lab Data Reconciliation: 18 conflicting rows held 4 defensible results" width="410"></picture></a>
+  <a href="https://github.com/hiddenlif/VirtualLabIPSCBioreactor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ipsc-bioreactor-dark.svg"><img src="assets/ipsc-bioreactor-light.svg" alt="Virtual Lab iPSC bioreactor: evidence-checking rules cut adverse exposure from 22 hours to 2.5" width="410"></picture></a>
+  <a href="https://github.com/hiddenlif/VirtualLabSpatialTumor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spatial-tumor-dark.svg"><img src="assets/spatial-tumor-light.svg" alt="Virtual Lab spatial tumor atlas: rebuilding a hidden protein signal moved the answer from 71% to 92%" width="410"></picture></a>
+</p>
 
 ## Benchmarks and reinforcement learning
 
@@ -19,6 +29,8 @@ Can an agent learn which test to run next when it gets feedback only on its fina
 
 I trained a PyTorch policy with two 64-unit hidden layers and a learned value baseline. Each of three seeds ran for 600 Adam updates of 256 episodes on one CPU thread, for 460,800 training episodes in total. All three policies were evaluated on the same 12,288 held-out episodes.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/debugging-study-dark.svg"><img src="assets/debugging-study-light.svg" alt="Correct diagnoses: best fixed set of three tests 56.4%, learned policies 79.8% to 81.2%, adaptive decision tree 81.2%" width="100%"></picture>
+
 | Diagnostic strategy | Correct diagnoses |
 |---|---:|
 | Best fixed set of three tests | 56.4% |
@@ -27,7 +39,10 @@ I trained a PyTorch policy with two 64-unit hidden layers and a learned value ba
 
 The learned policies improved on a fixed test set. The strongest matched the adaptive tree to one decimal place. Each seed consistently missed a different fault, a failure pattern that the aggregate score obscured.
 
-## Start here
+## Project details
+
+<details>
+<summary><b>What each featured project demonstrates, with its status and data</b></summary>
 
 | Featured project | What it demonstrates | Status and data |
 |---|---|---|
@@ -37,6 +52,8 @@ The learned policies improved on a fixed test set. The strongest matched the ada
 | [Lab Data Reconciliation](https://github.com/hiddenlif/LabDataReconciliation) | Resolve revisions, duplicates, units and conflicting metadata with a traceable policy and an independent differential implementation. | Completed analysis and reusable CLI; synthetic exports. |
 | [Potency Assay Qualification](https://github.com/hiddenlif/PotencyAssayQualification) | An AI coding task covering curve acceptance, relative potency, accuracy, precision and a study verdict. | Public task starter and three synthetic practice studies; reference and verifier private. |
 | [Virtual Lab: flow cytometry](https://github.com/hiddenlif/VirtualLabFlowCytometry) | An AI task combining acquisition choices, controls, spillover unmixing, gates and rare-population uncertainty. | Interactive synthetic simulator; local reference and starter checks. |
+
+</details>
 
 ## Virtual labs
 
@@ -87,3 +104,5 @@ These repositories publish the task statement, practice material and starter. Re
 - Document uncertainty and distinguish computational checks from biological or clinical validation.
 
 The repositories use public research data or explicitly synthetic examples. Each README describes reproducibility, attribution, execution status and limitations. Project-specific AI assistance is disclosed where applicable.
+
+<sub>Banner: cell positions and types from [Schürch et al.](https://doi.org/10.17632/mpjzbtfgfr.1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and redrawn as a map of region 49A. `scripts/make_assets.py` draws the banner, chart and cards from the projects' published result files.</sub>

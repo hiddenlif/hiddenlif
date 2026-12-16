@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 258" width="410" height="258" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Lab Data Reconciliation</title><desc id="d">4 rows selected, 1 duplicate, 1 superseded, 12 quarantined.</desc>
+<rect x="0.5" y="0.5" width="409" height="249" rx="10" fill="#0b1524" stroke="#2b3a50"/>
+<text x="22.0" y="34.0" font-size="13" fill="#a9b8cc" text-anchor="start" font-weight="600">Lab Data Reconciliation</text>
+<text x="22.0" y="62.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">18 conflicting rows held</text>
+<text x="22.0" y="84.0" font-size="17" fill="#ffffff" text-anchor="start" font-weight="650">4 defensible results</text>
+<text x="22.0" y="232.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">Synthetic lab export, every row accounted for</text>
+<rect x="22.0" y="108.0" width="25" height="25" rx="4" fill="#338ced"/>
+<rect x="52.0" y="108.0" width="25" height="25" rx="4" fill="#338ced"/>
+<rect x="82.0" y="108.0" width="25" height="25" rx="4" fill="#338ced"/>
+<rect x="112.0" y="108.0" width="25" height="25" rx="4" fill="#338ced"/>
+<rect x="142.0" y="108.0" width="25" height="25" rx="4" fill="#6b7c94"/>
+<rect x="172.0" y="108.0" width="25" height="25" rx="4" fill="#6b7c94"/>
+<rect x="202.0" y="108.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="232.0" y="108.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="262.0" y="108.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="22.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="52.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="82.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="112.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="142.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="172.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="202.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="232.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<rect x="262.0" y="138.0" width="25" height="25" rx="4" fill="#e76624"/>
+<circle cx="27.0" cy="190.0" r="5" fill="#338ced"/>
+<text x="38.0" y="194.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">4 used</text>
+<circle cx="101.4" cy="190.0" r="5" fill="#6b7c94"/>
+<text x="112.4" y="194.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">2 replaced or duplicate</text>
+<circle cx="284.6" cy="190.0" r="5" fill="#e76624"/>
+<text x="295.6" y="194.0" font-size="12" fill="#a9b8cc" text-anchor="start" font-weight="400">12 set aside</text>
+</svg>
