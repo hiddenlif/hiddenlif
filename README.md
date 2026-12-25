@@ -21,7 +21,9 @@ Each card opens its project.
 
 I contribute tasks to a public command-line benchmark and peer-review reference solutions. My independent [Lab Data Recovery task](https://github.com/hiddenlif/LabDataRecovery) gives a public example of the kind of engineering work I evaluate. It asks an agent to repair a Python/SQLite application while preserving earlier results and the records that support them.
 
-In [Quality Record Bench](https://github.com/hiddenlif/QualityRecordBench/blob/main/REPORT.md), I tested whether a correct decision came with the right evidence. A fixed answer got nine of 12 decisions right and zero of 12 cases fully correct. The report includes the controls, the three-model pilot and its limitations.
+[Quality Record Bench](https://github.com/hiddenlif/QualityRecordBench/blob/main/REPORT.md) tests whether a correct decision comes with the right evidence. One fixed response got 9 of 12 decisions right and zero cases fully correct. In a separate pilot, all three models scored 12/12. Those scores cannot distinguish the models. One client also had read access to the key, although the recorded events show no file reads.
+
+[ReviewBurden](https://github.com/hiddenlif/ReviewBurden) asks whether model readers can distinguish a valid criticism from a required revision. On one fictional paper, a reader got 16 of 17 decisions right by answering “no” every time. It missed the only required revision.
 
 ### RL environment study
 
@@ -36,6 +38,8 @@ I trained a PyTorch policy with two 64-unit hidden layers and a learned value ba
 | Best fixed set of three tests | 56.4% |
 | Learned policies, across three seeds | 79.8% to 81.2% |
 | Adaptive decision tree | 81.2% |
+
+The chart summarizes the three runs. Per-seed scores and run logs are unpublished.
 
 The learned policies improved on a fixed test set. The strongest matched the adaptive tree to one decimal place. Each seed consistently missed a different fault, a failure pattern that the aggregate score obscured.
 
@@ -105,4 +109,4 @@ These repositories publish the task statement, practice material and starter. Re
 
 The repositories use public research data or explicitly synthetic examples. Each README describes reproducibility, attribution, execution status and limitations.
 
-<sub>Banner: cell positions and types from [Schürch et al.](https://doi.org/10.17632/mpjzbtfgfr.1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and redrawn as a map of region 49A. `scripts/make_assets.py` draws the banner, chart and cards from the projects' published result files.</sub>
+<sub>Banner: cell positions and types from [Schürch et al.](https://doi.org/10.17632/mpjzbtfgfr.1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and redrawn as a map of region 49A. `scripts/make_assets.py` draws the banner and cards from the projects' published result files. The debugging chart uses the results table on this page.</sub>
