@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="306" viewBox="0 0 860 306" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">ReviewBurden • Correct decisions in both orders</title>
+<desc id="desc">Required out of 144, and no work required out of 368. SmolLM2 1.7B scored 135 and 4. Qwen2.5 1.5B scored 143 and 0. Qwen2.5 3B scored 94 and 129. Phi-3.5 Mini scored 144 and 24. Mistral 7B v0.3 scored 58 and 202. Qwen2.5 7B scored 144 and 55.</desc>
+<rect width="860" height="306" rx="10" fill="#0b1524"/>
+<text x="28" y="36" fill="#f1f6fc" text-anchor="start" font-size="22" font-weight="700">Correct decisions in both orders</text>
+<text x="28" y="74" fill="#acbdd3" text-anchor="start" font-size="16" font-weight="400">Model</text>
+<text x="204" y="74" fill="#ff985f" text-anchor="start" font-size="16" font-weight="700">Work required</text>
+<text x="487" y="74" fill="#acbdd3" text-anchor="end" font-size="15" font-weight="400">144 cases</text>
+<text x="534" y="74" fill="#69b8ff" text-anchor="start" font-size="16" font-weight="700">No work required</text>
+<text x="817" y="74" fill="#acbdd3" text-anchor="end" font-size="15" font-weight="400">368 cases</text>
+<text x="28" y="111" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">SmolLM2 1.7B</text>
+<rect x="204" y="101" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="101" width="225.94" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="111" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">135</text>
+<rect x="534" y="101" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="534" y="101" width="2.62" height="10" rx="2" fill="#69b8ff"/>
+<text x="817" y="111" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">4</text>
+<text x="28" y="145" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">Qwen2.5 1.5B</text>
+<rect x="204" y="135" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="135" width="239.33" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="145" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">143</text>
+<rect x="534" y="135" width="241.00" height="10" rx="2" fill="#26374e"/>
+<text x="817" y="145" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">0</text>
+<text x="28" y="179" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">Qwen2.5 3B</text>
+<rect x="204" y="169" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="169" width="157.32" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="179" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">94</text>
+<rect x="534" y="169" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="534" y="169" width="84.48" height="10" rx="2" fill="#69b8ff"/>
+<text x="817" y="179" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">129</text>
+<text x="28" y="213" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">Phi-3.5 Mini</text>
+<rect x="204" y="203" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="203" width="241.00" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="213" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">144</text>
+<rect x="534" y="203" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="534" y="203" width="15.72" height="10" rx="2" fill="#69b8ff"/>
+<text x="817" y="213" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">24</text>
+<text x="28" y="247" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">Mistral 7B v0.3</text>
+<rect x="204" y="237" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="237" width="97.07" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="247" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">58</text>
+<rect x="534" y="237" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="534" y="237" width="132.29" height="10" rx="2" fill="#69b8ff"/>
+<text x="817" y="247" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">202</text>
+<text x="28" y="281" fill="#f1f6fc" text-anchor="start" font-size="17" font-weight="400">Qwen2.5 7B</text>
+<rect x="204" y="271" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="204" y="271" width="241.00" height="10" rx="2" fill="#ff985f"/>
+<text x="487" y="281" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">144</text>
+<rect x="534" y="271" width="241.00" height="10" rx="2" fill="#26374e"/>
+<rect x="534" y="271" width="36.02" height="10" rx="2" fill="#69b8ff"/>
+<text x="817" y="281" fill="#f1f6fc" text-anchor="end" font-size="17" font-weight="700">55</text>
+</svg>

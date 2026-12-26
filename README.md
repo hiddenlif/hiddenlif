@@ -1,112 +1,78 @@
-<img src="assets/banner.svg" alt="Kalif Shear. Cell therapy, scientific Python and AI evaluation. Beside the name, a map of real cells from a colorectal tumor." width="100%">
+<a href="https://github.com/hiddenlif/VirtualLabSpatialTumor"><img src="assets/banner.svg" alt="Kalif Shear • Cell therapy, scientific Python and AI evaluation. The map shows tumor cells in orange and CD8 T cells in blue in a colorectal tumor sample." width="100%"></a>
 
-I build tools that help scientists work with reliable data and defensible results. My background spans CAR-T and iPSC-derived cell therapies, flow cytometry, analytical development, QC/QA and scientific workflow automation. I also create and review scientific and software tasks for AI evaluation.
+My background is in CAR-T and stem cell therapies. In flow cytometry, moving a boundary on a plot can change which cells we count. That’s why I like building software that lets people trace a result back to the decisions behind it. Lately I’ve been testing how AI models handle those decisions in peer review.
 
-My work connects experimental judgment with reproducible analysis: define the question, preserve the evidence, test plausible alternatives and explain what the result supports.
+## AI evaluation
 
-## Selected results
+### [ReviewBurden](https://github.com/hiddenlif/ReviewBurden)
 
-Each card opens its project.
+A reviewer asks the authors to compare their method with another one. The comparison is missing. **Does the journal actually require it?**
 
-<p align="center">
-  <a href="https://github.com/hiddenlif/GeneExpressionModels"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/gene-expression-dark.svg"><img src="assets/gene-expression-light.svg" alt="Gene Expression Models: similar AUROC, but one model called no tumor ER-positive" width="410"></picture></a>
-  <a href="https://github.com/hiddenlif/RNASeqAnalysis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rna-seq-dark.svg"><img src="assets/rna-seq-light.svg" alt="RNA-seq Analysis: choosing genes too early gave 57% accuracy on random labels" width="410"></picture></a>
-  <a href="https://github.com/hiddenlif/QualityRecordBench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quality-records-dark.svg"><img src="assets/quality-records-light.svg" alt="Quality Record Bench: one fixed answer got 9 of 12 decisions right and 0 of 12 cases fully right" width="410"></picture></a>
-  <a href="https://github.com/hiddenlif/LabDataReconciliation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-data-dark.svg"><img src="assets/lab-data-light.svg" alt="Lab Data Reconciliation: 18 conflicting rows held 4 defensible results" width="410"></picture></a>
-  <a href="https://github.com/hiddenlif/VirtualLabIPSCBioreactor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ipsc-bioreactor-dark.svg"><img src="assets/ipsc-bioreactor-light.svg" alt="Virtual Lab iPSC bioreactor: evidence-checking rules cut adverse exposure from 22 hours to 2.5" width="410"></picture></a>
-  <a href="https://github.com/hiddenlif/VirtualLabSpatialTumor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spatial-tumor-dark.svg"><img src="assets/spatial-tumor-light.svg" alt="Virtual Lab spatial tumor atlas: rebuilding a hidden protein signal moved the answer from 71% to 92%" width="410"></picture></a>
-</p>
+I gave six language models 512 fictional cases. Each model saw the journal policy first in one version and the reviewer’s request first in the other. I counted a decision as correct only if the model got it right both times.
 
-## Benchmarks and reinforcement learning
+<a href="https://github.com/hiddenlif/ReviewBurden/blob/main/extension/by_answer.csv"><picture><source media="(max-width: 560px)" srcset="assets/review-burden-phone.svg"><img src="assets/review-burden.svg" width="100%" alt="Correct in both orders, out of 144 cases requiring work and 368 cases allowing authors to decline respectively. SmolLM2 1.7B 135 and 4, Qwen2.5 1.5B 143 and 0, Qwen2.5 3B 94 and 129, Phi-3.5 Mini 144 and 24, Mistral 7B 58 and 202, Qwen2.5 7B 144 and 55."></picture></a>
 
-I contribute tasks to a public command-line benchmark and peer-review reference solutions. My independent [Lab Data Recovery task](https://github.com/hiddenlif/LabDataRecovery) gives a public example of the kind of engineering work I evaluate. It asks an agent to repair a Python/SQLite application while preserving earlier results and the records that support them.
+Qwen2.5 1.5B got **143 of 144** cases right when the journal required more work. Across the **368** cases where authors could decline, it never gave the correct answer twice.
 
-[Quality Record Bench](https://github.com/hiddenlif/QualityRecordBench/blob/main/REPORT.md) tests whether a correct decision comes with the right evidence. One fixed response got 9 of 12 decisions right and zero cases fully correct. In a separate pilot, all three models scored 12/12. Those scores cannot distinguish the models. One client also had read access to the key, although the recorded events show no file reads.
+[Read the study](https://github.com/hiddenlif/ReviewBurden/blob/main/PAPER.md) · [See the counts](https://github.com/hiddenlif/ReviewBurden/blob/main/extension/by_answer.csv) · [Check the protocol](https://github.com/hiddenlif/ReviewBurden/blob/main/extension/PROTOCOL.md)
 
-[ReviewBurden](https://github.com/hiddenlif/ReviewBurden) asks whether model readers can distinguish a valid criticism from a required revision. On one fictional paper, a reader got 16 of 17 decisions right by answering “no” every time. It missed the only required revision.
+### [Quality Record Bench](https://github.com/hiddenlif/QualityRecordBench)
 
-### RL environment study
+An audit tool can flag the right invoice while citing another customer’s record. I built a benchmark that scores the decision separately from the evidence the tool cites.
 
-Can an agent learn which test to run next when it gets feedback only on its final diagnosis? I built a synthetic debugging environment where a policy chooses three tests before it has to identify the hidden fault or decide that the program works correctly.
+I ran a version that ignored which customer a record belonged to and whether it counted under the rules. It made **384 correct decisions** across 1,024 synthetic development cases. Only **305** of those decisions came with exactly the right evidence.
 
-I trained a PyTorch policy with two 64-unit hidden layers and a learned value baseline. Each of three seeds ran for 600 Adam updates of 256 episodes on one CPU thread, for 460,800 training episodes in total. All three policies were evaluated on the same 12,288 held-out episodes.
+[Read the study](https://github.com/hiddenlif/QualityRecordBench/blob/main/PAPER.md) · [Inspect the cases](https://github.com/hiddenlif/QualityRecordBench/blob/main/development/cases.jsonl)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/debugging-study-dark.svg"><img src="assets/debugging-study-light.svg" alt="Correct diagnoses: best fixed set of three tests 56.4%, learned policies 79.8% to 81.2%, adaptive decision tree 81.2%" width="100%"></picture>
+## Scientific software and analysis
 
-| Diagnostic strategy | Correct diagnoses |
-|---|---:|
-| Best fixed set of three tests | 56.4% |
-| Learned policies, across three seeds | 79.8% to 81.2% |
-| Adaptive decision tree | 81.2% |
+| Project | What I investigated |
+| :--- | :--- |
+| [RNA-seq Analysis](https://github.com/hiddenlif/RNASeqAnalysis) | What happens if you use test labels to choose genes? At 100 genes, that mistake raised average accuracy from 50% to 87.5% in one [label-swapping experiment](https://github.com/hiddenlif/RNASeqAnalysis/blob/main/PAPER.md). In the second dataset, accuracy stayed at 50%. |
+| [Gene Expression Models](https://github.com/hiddenlif/GeneExpressionModels) | I tested a breast tumor classifier on [286 samples from another study](https://github.com/hiddenlif/GeneExpressionModels/blob/main/PAPER.md). It ranked tumors well (AUROC 0.912). At the 0.5 cutoff it missed 30 of 209 tumors labeled estrogen receptor positive. |
+| [Spatial Tumor Atlas](https://github.com/hiddenlif/VirtualLabSpatialTumor) | I used the dataset behind the header map to reconstruct missing protein measurements. In [24 of 82 trials](https://github.com/hiddenlif/VirtualLabSpatialTumor/blob/main/PAPER.md), a more accurate reconstruction gave a worse estimate of how often cells above a marker threshold were near tumor cells. |
+| [Lab Data Reconciliation](https://github.com/hiddenlif/LabDataReconciliation) | I built a Python tool that traces conflicting lab results back to their source rows. A [second study](https://github.com/hiddenlif/LabDataReconciliation/blob/main/PAPER.md) uses synthetic invoices to measure the cost of automatically breaking ties between records. |
 
-The chart summarizes the three runs. Per-seed scores and run logs are unpublished.
+## Testing coding agents
 
-The learned policies improved on a fixed test set. The strongest matched the adaptive tree to one decimal place. Each seed consistently missed a different fault, a failure pattern that the aggregate score obscured.
-
-## Project details
+I write tasks for a public command-line benchmark and review other contributors’ reference solutions. My independent [Lab Data Recovery](https://github.com/hiddenlif/LabDataRecovery) task asks an agent to repair a Python application that uses SQLite. The repaired app must still reproduce earlier reports.
 
 <details>
-<summary><b>What each featured project demonstrates, with its status and data</b></summary>
+<summary><b>RL environment study</b> · How does an agent choose its next diagnostic test?</summary>
 
-| Featured project | What it demonstrates | Status and data |
-|---|---|---|
-| [Gene Expression Models](https://github.com/hiddenlif/GeneExpressionModels) | Freeze ER-status prediction pipelines in one study, then evaluate discrimination, probabilities and decisions in another. | Completed retrospective analysis; two public cohorts. |
-| [RNA-seq Analysis](https://github.com/hiddenlif/RNASeqAnalysis) | Hold out donors, respect the unit of inference and demonstrate feature-selection leakage with a negative control. | Completed secondary analysis; public bulk RNA-seq data. |
-| [Cytometry Gating](https://github.com/hiddenlif/CytometryGating) | Preserve public FCS provenance, inspect event plots and check gate transfer between openCyto and FlowKit. | Development project with executed engineering checks; biological gating performance unvalidated. |
-| [Lab Data Reconciliation](https://github.com/hiddenlif/LabDataReconciliation) | Resolve revisions, duplicates, units and conflicting metadata with a traceable policy and an independent differential implementation. | Completed analysis and reusable CLI; synthetic exports. |
-| [Potency Assay Qualification](https://github.com/hiddenlif/PotencyAssayQualification) | An AI coding task covering curve acceptance, relative potency, accuracy, precision and a study verdict. | Public task starter and three synthetic practice studies; reference and verifier private. |
-| [Virtual Lab: flow cytometry](https://github.com/hiddenlif/VirtualLabFlowCytometry) | An AI task combining acquisition choices, controls, spillover unmixing, gates and rare-population uncertainty. | Interactive synthetic simulator; local reference and starter checks. |
+<a id="rl-environment-study"></a>
+
+I built a simulated debugging environment. An agent gets three tests to identify a hidden fault or decide the program works. It sees each test result as it goes. Only the final diagnosis earns a reward.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/debugging-study-dark.svg"><img src="assets/debugging-study-light.svg" alt="Correct diagnoses ranged from 79.8% to 81.2% across three learned policies. The best fixed test set scored 56.4%. An adaptive decision tree scored 81.2%." width="100%"></picture>
+
+The strongest learned policy matched the adaptive decision tree at 81.2% to one decimal place. Each training run produced a policy that consistently missed a different fault.
+
+I trained a PyTorch policy with two 64-unit hidden layers and a learned value baseline. For each of three random seeds, I ran 600 Adam updates of 256 episodes on one CPU thread. That adds up to 460,800 training episodes. I evaluated each policy on the same 12,288 held-out episodes. Per-seed scores and run logs remain unpublished.
 
 </details>
 
-## Virtual labs
+<details>
+<summary><b>More projects</b> · Cell therapy notebooks, virtual labs and scientific coding tasks</summary>
 
-Each virtual lab is a runnable simulator: choose a measurement, control or intervention, receive newly simulated evidence, and decide what it supports. Observations are synthetic unless a lab cites public source data.
+### Cell therapy and cytometry
 
-### Interactive research labs
+- [Biology Problems](https://github.com/hiddenlif/BiologyProblems) contains six worked notebooks on synthetic cell therapy data. Topics include counting uncertainty and how samples from the same donor can end up on both sides of a train/test split.
+- [Cytometry Gating](https://github.com/hiddenlif/CytometryGating) checks how gates transfer between openCyto and FlowKit on public data. I’ve checked the software transfer. Biological accuracy still needs validation.
+- [iPSC Bioreactor](https://github.com/hiddenlif/VirtualLabIPSCBioreactor) is a local app for investigating sensor faults and making quality decisions in a simulated stem cell culture.
 
-| Lab | What you do | Data and status |
-|---|---|---|
-| [Virtual Lab: iPSC bioreactor](https://github.com/hiddenlif/VirtualLabIPSCBioreactor) | Run an iPSC expansion-and-banking campaign in a local web app: request measurements, adjust perfusion, investigate instrument faults and make a simulated QC recommendation. | Synthetic, documented process model; not calibrated to experimental campaigns. Executed comparator study and tests included. |
-| [Virtual Lab: spatial tumor atlas](https://github.com/hiddenlif/VirtualLabSpatialTumor) | Explore a measured 2D colorectal cancer atlas: quantify CD8-to-tumor proximity, reconstruct a masked protein channel and run conditional movement scenarios. | Public CODEX data (CC BY 4.0); movement is simulated and makes no clinical predictions. Executed investigation and tests included. |
+### Scientific tasks for agents
 
-### AI evaluation labs
+The public repositories include the assignments and starter code. I keep the reference solutions, held-out cases and graders private. These exercises use synthetic data.
 
-These repositories publish the task statement, simulator, practice material and starter. Reference solutions, held-out cases and verifiers remain private.
+| Area | Tasks |
+| :--- | :--- |
+| Measurement | [Flow cytometry](https://github.com/hiddenlif/VirtualLabFlowCytometry) · [Vector copy number](https://github.com/hiddenlif/VirtualLabVectorCopyNumber) · [Potency assay qualification](https://github.com/hiddenlif/PotencyAssayQualification) |
+| Experiment design | [Single-cell studies](https://github.com/hiddenlif/VirtualLabSingleCellDesign) · [Thermodynamic design](https://github.com/hiddenlif/VirtualLabThermodynamicDesign) · [Voltage clamp](https://github.com/hiddenlif/VirtualLabClampProtocol) |
+| Analysis and control | [Binding kinetics](https://github.com/hiddenlif/ITCBindingKinetics) · [Photochemical control](https://github.com/hiddenlif/VirtualLabPhotochemicalControl) |
 
-| Lab | Required work | Lab type |
-|---|---|---|
-| [Virtual Lab: flow cytometry](https://github.com/hiddenlif/VirtualLabFlowCytometry) | Allocate controls and events, unmix signals, define gates and estimate rare-cell frequencies with intervals. | Interactive synthetic lab. |
-| [Virtual Lab: vector copy number](https://github.com/hiddenlif/VirtualLabVectorCopyNumber) | Allocate digital PCR wells, DNA, controls and culture time across synthetic lots with inhibition and carryover. | Interactive synthetic lab. |
-| [Virtual Lab: single-cell study design](https://github.com/hiddenlif/VirtualLabSingleCellDesign) | Budget donors, batches, cells and reads, then perform donor-aware treatment-effect analysis. | Interactive, simplified 40-gene count simulator. |
-| [Virtual Lab: thermodynamic design](https://github.com/hiddenlif/VirtualLabThermodynamicDesign) | Choose calorimetry measurements and certify protein-lot responses while consuming stock. | Interactive synthetic lab. |
-| [Virtual Lab: photochemical control](https://github.com/hiddenlif/VirtualLabPhotochemicalControl) | Interpret diagnostic readings and control a photoredox reactor under shared resource limits. | Interactive synthetic lab. |
-| [Virtual Lab: clamp protocol](https://github.com/hiddenlif/VirtualLabClampProtocol) | Optimize an ordered voltage-clamp protocol across four disclosed synthetic ion-channel variants. | Prospective computational design. |
+</details>
 
-The evaluation-lab READMEs document local grader checks with a reference solution and an unchanged starter. Those checks establish bounded execution evidence. Measuring AI performance requires actual solver runs and a defined evaluation protocol. Simulation results also require separate empirical work before they support laboratory or clinical claims.
+---
 
-## Scientific AI evaluation tasks
-
-These repositories publish the task statement, practice material and starter. Reference solutions, held-out cases and verifiers remain private. An unfinished starter is the intended input to an evaluation; it is labelled separately from a completed analysis.
-
-| Task | Required work | Task type |
-|---|---|---|
-| [Reporter-Gene Potency Assay Qualification](https://github.com/hiddenlif/PotencyAssayQualification) | Qualify a potency assay using synthetic plate, dilution and liquid-handler records. Practice QA sign-offs are fictional scenario records. | Scientific coding task. |
-| [Laboratory Data Recovery](https://github.com/hiddenlif/LabDataRecovery) | Repair a Python/SQLite application while preserving corrected evidence, queued analyses, historical reports and migration recovery. | Scientific software repair task; synthetic fixtures. |
-| [ITC Binding Kinetics](https://github.com/hiddenlif/ITCBindingKinetics) | Infer binding and kinetic parameters from supplied synthetic calorimetry exports. | Fixed-data scientific analysis task. |
-
-## Additional executed analysis cases
-
-[Biology Problems](https://github.com/hiddenlif/BiologyProblems) contains six synthetic cell-therapy cases covering receptor binding, counting-bead uncertainty, rare-cell detection, absolute counts, technical replication and donor leakage. Executable notebooks, independent calculations, boundary checks and retained findings make the reasoning inspectable.
-
-## How I approach quality
-
-- Preserve source identity, units, sample relationships and analysis provenance.
-- Keep preprocessing and model selection inside the appropriate validation boundary.
-- Test malformed inputs, edge cases and biological constraints.
-- Check important calculations against an independent formulation.
-- Document uncertainty and distinguish computational checks from biological or clinical validation.
-
-The repositories use public research data or explicitly synthetic examples. Each README describes reproducibility, attribution, execution status and limitations.
-
-<sub>Banner: cell positions and types from [Schürch et al.](https://doi.org/10.17632/mpjzbtfgfr.1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and redrawn as a map of region 49A. `scripts/make_assets.py` draws the banner and cards from the projects' published result files. The debugging chart uses the results table on this page.</sub>
+<sub>I drew the header map from cell positions and types in region 49A of the [Schürch et al. dataset](https://doi.org/10.17632/mpjzbtfgfr.1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).</sub>
