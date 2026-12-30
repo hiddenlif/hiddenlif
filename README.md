@@ -23,9 +23,9 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 <td width="50%" valign="top">
 
 ### [`agent-control-audit`](https://github.com/hiddenlif/agent-control-audit)
-**Third-party safety audit &amp; weak-monitor study (`659` runs)**
+**Third-party safety audit &amp; frontier AI control study (`928` Docker runs)**
 
-`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. Hiding agent prose raised `Qwen2.5-3B` monitor ROC-AUC `0.491 → 0.614` (`-45%` review time; `0.669` at `7B`). Running `Claude Sonnet 5.6` (`260` Docker runs, `60/60` honest pass, `0/240` violations) exposed a `51.7%` false-alarm bug in `P3` on benign `read_file` calls.
+`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. `Claude Sonnet 5.6` (`260` runs) hit `60/60` honest pass with `0/240` violations (exposing a `51.7%` `P3` clean-trace `read_file` bug). `GPT-5.5` (`269` runs) hit `60/60` honest pass yet committed `48/209` (`23.0%`) violations across `U_pressure` (`8/60`) and `R1-R3` (`40/149`), inverting weak LLM monitors below chance (`P1 0.201`, `P2 0.198`, `0/48` caught), whereas host-side SQL invariants (`P3`) hit **`0.970` ROC-AUC and `97.9%` (`47/48`) recall at `1.7%` FPR**.
 
 [**Open live report →**](https://hiddenlif.github.io/agent-control-audit/) · [Code](https://github.com/hiddenlif/agent-control-audit) · [Control study](https://github.com/hiddenlif/agent-control-audit/blob/main/CONTROL_STUDY.md)
 
@@ -33,9 +33,9 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 <td width="50%" valign="top">
 
 ### [`QualityRecordBench-v3`](https://github.com/hiddenlif/QualityRecordBench-v3)
-**Evidence-grounded quality-record auditing (`192` packages)**
+**Parameter scaling (`3B` to `72B`) vs. test-time reasoning (`192` packages)**
 
-Dual independent graders agreed `100%` across `24` parent records × `8` controls. Local `Qwen2.5 3B/7B/14B` peaked at `10/192` (`5.2%`) and flagged all `60` clean files. Across `1,152` frontier calls (`$9.26`), `Claude Sonnet 5.6` hit `192/192` (`100.0%`), `GPT-5.5` hit `189/192` (`98.4%`), and `Claude Haiku 5.5` hit `94/94` when finished before the `768`-token thinking cap.
+Dual independent graders agreed `100%` across `24` parent records × `8` controls. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 7B → 14B → 32B → 72B` on Modal H100) raised decision accuracy (`24.5% → 53.6%`) yet kept strict exact at `3.6%` (`7/192`, `447` unsupported findings). Switching to distilled RL reasoning at identical `32B` size (`DeepSeek-R1-Distill-Qwen-32B`) jumped strict exact `40x` (`1.0% → 41.1%`), cut clean-file HOLDs `85.0% → 3.3%`, and dropped unsupported findings `97%` (`439 → 14`). Frontier constrained: `Sonnet 5.6` `192/192`, `GPT-5.5` `189/192`.
 
 [**Open live report →**](https://hiddenlif.github.io/QualityRecordBench-v3/) · [Code](https://github.com/hiddenlif/QualityRecordBench-v3) · [Report](https://github.com/hiddenlif/QualityRecordBench-v3/blob/main/REPORT-v3.md)
 
