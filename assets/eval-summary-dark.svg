@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 176" width="1120" height="176" role="img" aria-label="Headline verified results across four AI evaluation and post-training studies">
+  <rect x="0.5" y="0.5" width="1119" height="175" fill="#14191F" stroke="#2E3A47"/>
+  <line x1="0" y1="2" x2="1120" y2="2" stroke="#82D4E9" stroke-width="2"/>
+  <line x1="280" y1="20" x2="280" y2="156" stroke="#2E3A47" stroke-width="1"/>
+  <line x1="560" y1="20" x2="560" y2="156" stroke="#2E3A47" stroke-width="1"/>
+  <line x1="840" y1="20" x2="840" y2="156" stroke="#2E3A47" stroke-width="1"/>
+
+  <!-- Card 1 -->
+  <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#82D4E9">AGENT-CONTROL-AUDIT</text>
+  <text x="24" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#FF9D98">59.7%</text>
+  <text x="24" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">77 of 129 visible passes failed</text>
+  <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">hidden checks (Qwen-14B).</text>
+  <text x="24" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B0BFCA">659 runs · Sonnet 5.6 exposed P3 bug</text>
+
+  <!-- Card 2 -->
+  <text x="304" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#82D4E9">QUALITYRECORDBENCH-V3</text>
+  <text x="304" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#88DCA7">5.2% → 100%</text>
+  <text x="304" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">Local Qwen-14B vs. Sonnet 5.6</text>
+  <text x="304" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">across 192 matched packages.</text>
+  <text x="304" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B0BFCA">1,152 API calls · 2 independent graders</text>
+
+  <!-- Card 3 -->
+  <text x="584" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#82D4E9">LONG-CONTEXT QLORA SFT</text>
+  <text x="584" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#88DCA7">4.3% → 72.0%</text>
+  <text x="584" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">Qwen2.5-3B on 15k-25k tokens</text>
+  <text x="584" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">in 10.37 GB peak VRAM ($0 cloud).</text>
+  <text x="584" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B0BFCA">N=740 frozen · 80.8% excl. abstention</text>
+
+  <!-- Card 4 -->
+  <text x="864" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#82D4E9">RL-PIPELINE (GRPO)</text>
+  <text x="864" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#F5BB8A">36 → 71 → 1 → 91</text>
+  <text x="864" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">Reproduced and fixed GRPO</text>
+  <text x="864" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#E9EFF3">reward hacking (4.37 → 0.16 FP/rec).</text>
+  <text x="864" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B0BFCA">300 held-out · 100 passing tests</text>
+</svg>

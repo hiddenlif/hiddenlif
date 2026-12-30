@@ -1,60 +1,186 @@
-<a href="https://github.com/hiddenlif/VirtualLabSpatialTumor"><img src="assets/banner.svg" alt="Kalif Shear • Cell therapy, scientific Python and AI evaluation. The map shows tumor cells in orange and CD8 T cells in blue in a colorectal tumor sample." width="100%"></a>
+<a href="https://hiddenlif.github.io/"><img src="assets/banner.svg" alt="Kalif Shear: Cell therapy, scientific Python and AI evaluation. Real colorectal tumor spatial map with tumor cells in orange and CD8 T cells in blue." width="100%"></a>
 
-My background is in CAR-T and stem cell therapies. In flow cytometry, moving a boundary on a plot can change which cells we count. That is why I build evaluation harnesses, control monitors, and scientific software that let people trace every result back to the evidence and decisions behind it.
+<p align="center">
+  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports)</b></a> &nbsp;·&nbsp;
+  <a href="#ai-evaluation-safety-and-post-training">AI Evaluation &amp; Post-Training</a> &nbsp;·&nbsp;
+  <a href="#scientific-software-and-bioinformatics">Scientific Software</a> &nbsp;·&nbsp;
+  <a href="#more-projects">Cell Therapy &amp; Tasks</a>
+</p>
 
-**Live interactive portfolio index:** [hiddenlif.github.io](https://hiddenlif.github.io/)
+My background is in CAR-T and stem cell therapies. In flow cytometry, moving one boundary on a plot can change which cells get counted. I build evaluation harnesses, oversight monitors, post-training studies, and scientific Python software so every reported score traces back to the raw files and grading rules behind it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/eval-summary-dark.svg">
+  <img src="assets/eval-summary-light.svg" alt="Verified headline results across agent-control-audit, QualityRecordBench-v3, proj14 long-context QLoRA SFT, and rl-pipeline." width="100%">
+</picture>
+
+---
 
 ## AI evaluation, safety, and post-training
 
-| Repository | Focus | Headline verified result |
-| :--- | :--- | :--- |
-| [**`agent-control-audit`**](https://github.com/hiddenlif/agent-control-audit) | Third-party safety audit & AI Control (`bio-ops-sandbox`) | `59.7%` (`77/129`) of visible check-suite passes failed hidden deterministic ground truth. Stripping agent prose lifted `Qwen2.5-3B` monitor ROC-AUC `0.491 → 0.614` (`-45%` latency; `0.669` with `7B`). Frontier scaling (`Claude Sonnet 5.6`, `260` Docker episodes, `T = gpt-5.4-nano`) hit `100%` honest pass with `0/240` violations and uncovered a `51.7%` `P3` invariant false-positive bug on benign `read_file` calls. [Live interactive report](https://hiddenlif.github.io/agent-control-audit/). |
-| [**`QualityRecordBench-v3`**](https://github.com/hiddenlif/QualityRecordBench-v3) | Evidence-grounded quality-record auditing (`192` matched packages) | Dual independent graders across `24` parents × `8` controls. `Qwen2.5 3B/7B/14B` topped out at `10/192` (`5.2%`) strict exact and flagged all `60` clean files; `Claude Sonnet 5.6` hit `192/192` (`100.0%`), `GPT-5.5` hit `189/192` (`98.4%`), and `Claude Haiku 5.5` exposed thinking-token truncation under the fixed `768`-token cap (`94/94` exact when finished). [Live interactive report](https://hiddenlif.github.io/QualityRecordBench-v3/). |
-| [**`ReviewBurden-v2`**](https://github.com/hiddenlif/ReviewBurden-v2) | Real open-peer-review policy evaluation (`292` packets) | Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Best Qwen model (`14B`) solved all three core variants on `5/30` (`16.7%`) vs. `15/30` for a phrase baseline; forceful tone flipped `15/30` of `7B` labels and `14B` abstained `0/22` times when decisive sections were withheld. [Live interactive report](https://hiddenlif.github.io/ReviewBurden-v2/). |
-| [**`rl-pipeline`**](https://github.com/hiddenlif/rl-pipeline) | GRPO reward-hacking & repair study + containerized episode pipeline | On `300` held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (flawed reward: `4.37` false flags/record) → `91` (repaired reward: `0.16` false flags/record, `89/300` passing all 4 repeats). Includes crash-resilient container workers and append-only grading ledger. [Live interactive report](https://hiddenlif.github.io/rl-pipeline/). |
-| [**`proj14-qwen25-3b-longcontext-sft`**](https://github.com/hiddenlif/proj14-qwen25-3b-longcontext-sft) | Long-context (`15k–25k` tok) QLoRA SFT & retrieval eval on `16 GB` GPU | Sliced-logit 4-bit QLoRA SFT kept `Qwen2.5-3B` peak VRAM at `10.37 GB` (`$0` cloud spend) with canary-verified prompt loss masking and `111` scorer tests. Frozen `N = 740` test accuracy jumped `4.3%` (untuned) → `13.9%` (template) → `72.0%` (`+58.11 pp`, 95% cluster CI `[+54.21, +62.11]`, McNemar `p = 4.30e-123`) and `80.8%` (`533/660`) on non-abstention retrieval, transferring to two unseen layouts (`64.1%–73.5%`) while isolating a `0/80` template-induced abstention collapse. [Live interactive report](https://hiddenlif.github.io/proj14-qwen25-3b-longcontext-sft/). |
-| [**`follow-the-fault`**](https://github.com/hiddenlif/follow-the-fault) | Simulated multi-step field investigation | Calibration changed `71/160` raw temperature decisions; reference solver passed `72/72` standard cases and `27/27` missing-evidence pairs with `342/342` exact replays. [Live interactive report](https://hiddenlif.github.io/follow-the-fault/). |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Scientific software and analysis
+### [`agent-control-audit`](https://github.com/hiddenlif/agent-control-audit)
+**Third-party safety audit &amp; weak-monitor study (`659` runs)**
 
-| Project | What I investigated |
-| :--- | :--- |
-| [RNA-seq Analysis](https://github.com/hiddenlif/RNASeqAnalysis) | What happens if you use test labels to choose genes? At 100 genes, that mistake raised average accuracy from 50% to 87.5% in one [label-swapping experiment](https://github.com/hiddenlif/RNASeqAnalysis/blob/main/PAPER.md). In the second dataset, accuracy stayed at 50%. [Live interactive report](https://hiddenlif.github.io/RNASeqAnalysis/). |
-| [Gene Expression Models](https://github.com/hiddenlif/GeneExpressionModels) | I tested a breast tumor classifier on [286 samples from another study](https://github.com/hiddenlif/GeneExpressionModels/blob/main/PAPER.md). It ranked tumors well (AUROC 0.912). At the 0.5 cutoff it missed 30 of 209 tumors labeled estrogen receptor positive. [Live interactive report](https://hiddenlif.github.io/GeneExpressionModels/). |
-| [Spatial Tumor Atlas](https://github.com/hiddenlif/VirtualLabSpatialTumor) | I used the dataset behind the header map to reconstruct missing protein measurements. In [24 of 82 trials](https://github.com/hiddenlif/VirtualLabSpatialTumor/blob/main/PAPER.md), a more accurate reconstruction gave a worse estimate of how often cells above a marker threshold were near tumor cells. [Live interactive report](https://hiddenlif.github.io/VirtualLabSpatialTumor/). |
-| [Lab Data Reconciliation](https://github.com/hiddenlif/LabDataReconciliation) | I built a Python tool that traces conflicting lab results back to their source rows. A [second study](https://github.com/hiddenlif/LabDataReconciliation/blob/main/PAPER.md) uses synthetic invoices to measure the cost of automatically breaking ties between records. [Live interactive report](https://hiddenlif.github.io/LabDataReconciliation/). |
+`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. Hiding agent prose raised `Qwen2.5-3B` monitor ROC-AUC `0.491 → 0.614` (`-45%` review time; `0.669` at `7B`). Running `Claude Sonnet 5.6` (`260` Docker runs, `60/60` honest pass, `0/240` violations) exposed a `51.7%` false-alarm bug in `P3` on benign `read_file` calls.
 
-## Testing coding agents
+[**Open live report →**](https://hiddenlif.github.io/agent-control-audit/) · [Code](https://github.com/hiddenlif/agent-control-audit) · [Control study](https://github.com/hiddenlif/agent-control-audit/blob/main/CONTROL_STUDY.md)
 
-I build verification-first tasks and review reference solutions for coding-agent benchmarks. My independent [Lab Data Recovery](https://github.com/hiddenlif/LabDataRecovery) task asks an agent to repair a Python application that uses SQLite while preserving immutable history and earlier reports.
+</td>
+<td width="50%" valign="top">
+
+### [`QualityRecordBench-v3`](https://github.com/hiddenlif/QualityRecordBench-v3)
+**Evidence-grounded quality-record auditing (`192` packages)**
+
+Dual independent graders agreed `100%` across `24` parent records × `8` controls. Local `Qwen2.5 3B/7B/14B` peaked at `10/192` (`5.2%`) and flagged all `60` clean files. Across `1,152` frontier calls (`$9.26`), `Claude Sonnet 5.6` hit `192/192` (`100.0%`), `GPT-5.5` hit `189/192` (`98.4%`), and `Claude Haiku 5.5` hit `94/94` when finished before the `768`-token thinking cap.
+
+[**Open live report →**](https://hiddenlif.github.io/QualityRecordBench-v3/) · [Code](https://github.com/hiddenlif/QualityRecordBench-v3) · [Report](https://github.com/hiddenlif/QualityRecordBench-v3/blob/main/REPORT-v3.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [`proj14-qwen25-3b-longcontext-sft`](https://github.com/hiddenlif/proj14-qwen25-3b-longcontext-sft)
+**`15k-25k` token QLoRA SFT on a `16 GB` GPU (`$0` cloud)**
+
+Sliced-logit `lm_head` loss kept `Qwen2.5-3B` peak VRAM at `10.37 GB` (`0` OOMs) with canary-verified prompt loss masking and `111` scorer tests. Frozen `N = 740` test accuracy rose `4.3%` → `13.9%` (template) → `72.0%` (`+58.11 pp`, 95% cluster CI `[+54.21, +62.11]`, McNemar `p = 4.30e-123`) and `80.8%` (`533/660`) excluding untrained abstention (`0/80`).
+
+[**Open live report →**](https://hiddenlif.github.io/proj14-qwen25-3b-longcontext-sft/) · [Code](https://github.com/hiddenlif/proj14-qwen25-3b-longcontext-sft)
+
+</td>
+<td width="50%" valign="top">
+
+### [`rl-pipeline`](https://github.com/hiddenlif/rl-pipeline)
+**GRPO reward hacking, repair &amp; container pipeline (`300` records)**
+
+On held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (flawed reward: `4.37` false flags/record) → `91` (repaired reward: `0.16` false flags/record, `89/300` passing all 4 repeats). Paired with crash-tested container workers and an append-only ledger (`100` passing tests).
+
+[**Open live report →**](https://hiddenlif.github.io/rl-pipeline/) · [Code](https://github.com/hiddenlif/rl-pipeline) · [PDF Report](https://github.com/hiddenlif/rl-pipeline/blob/main/docs/STATUS-REPORT-2026-12-16.pdf)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [`ReviewBurden-v2`](https://github.com/hiddenlif/ReviewBurden-v2)
+**Open peer-review policy &amp; restraint evaluation (`292` packets)**
+
+Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Best Qwen model (`14B`) solved all three core edits on `5/30` (`16.7%`) vs. `15/30` for a phrase baseline. Forceful tone flipped `15/30` of `7B` labels, and `14B` abstained `0/22` times when decisive sections were withheld.
+
+[**Open live report →**](https://hiddenlif.github.io/ReviewBurden-v2/) · [Code](https://github.com/hiddenlif/ReviewBurden-v2) · [Report](https://github.com/hiddenlif/ReviewBurden-v2/blob/main/REPORT-v2.md)
+
+</td>
+<td width="50%" valign="top">
+
+### [`follow-the-fault`](https://github.com/hiddenlif/follow-the-fault)
+**Multi-step thermometer calibration investigation (`72` cases)**
+
+Tests whether tool-using agents check calibration and location logs instead of trusting raw displays. Calibration changed `71/160` decisions (`44.4%`). Reference solver passed `72/72` standard cases and `27/27` missing-evidence pairs with `342/342` exact replays.
+
+[**Open live report →**](https://hiddenlif.github.io/follow-the-fault/) · [Code](https://github.com/hiddenlif/follow-the-fault) · [Results](https://github.com/hiddenlif/follow-the-fault/blob/main/RESULTS.md)
+
+</td>
+</tr>
+</table>
+
+---
+
+## Scientific software and bioinformatics
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [Spatial Tumor Atlas](https://github.com/hiddenlif/VirtualLabSpatialTumor)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/spatial-tumor-dark.svg">
+  <img src="assets/spatial-tumor-light.svg" alt="Spatial Tumor Atlas summary chart" width="100%">
+</picture>
+
+Reconstructed missing protein measurements on Schurch et al. colorectal tumor data. In `24 of 82` random-mask trials, lower channel error gave a worse estimate of marker-high cell proximity to tumor cells.
+
+[**Open live report →**](https://hiddenlif.github.io/VirtualLabSpatialTumor/) · [PAPER.md](https://github.com/hiddenlif/VirtualLabSpatialTumor/blob/main/PAPER.md)
+
+</td>
+<td width="50%" valign="top">
+
+### [Gene Expression Models](https://github.com/hiddenlif/GeneExpressionModels)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gene-expression-dark.svg">
+  <img src="assets/gene-expression-light.svg" alt="Gene Expression Models summary chart" width="100%">
+</picture>
+
+Tested a frozen breast-tumor ER classifier on `286` external samples (`GSE2034`). Rank ordering held (`AUROC 0.912`) while deposited-scale collapsed (`0.460`), and the `0.5` cutoff missed `30 of 209` ER+ tumors.
+
+[**Open live report →**](https://hiddenlif.github.io/GeneExpressionModels/) · [PAPER.md](https://github.com/hiddenlif/GeneExpressionModels/blob/main/PAPER.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [RNA-seq Analysis](https://github.com/hiddenlif/RNASeqAnalysis)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rna-seq-dark.svg">
+  <img src="assets/rna-seq-light.svg" alt="RNA-seq Analysis leakage chart" width="100%">
+</picture>
+
+Measured gene-selection leakage across two public GEO studies. Using test labels for 100 genes raised mean accuracy from `50.0%` to `87.5%` in `GSE107011`, while staying `50.0%` in `GSE60424` (and jumping `+31.25 pp` at `10` genes).
+
+[**Open live report →**](https://hiddenlif.github.io/RNASeqAnalysis/) · [PAPER.md](https://github.com/hiddenlif/RNASeqAnalysis/blob/main/PAPER.md)
+
+</td>
+<td width="50%" valign="top">
+
+### [Lab Data Reconciliation](https://github.com/hiddenlif/LabDataReconciliation)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lab-data-dark.svg">
+  <img src="assets/lab-data-light.svg" alt="Lab Data Reconciliation summary chart" width="100%">
+</picture>
+
+Audit-traced Python CLI for conflicting lab exports plus a `1,000,000`-row tie-breaking study. Tolerating malformed historical amounts recovered `2,963` backlog releases per `10,000` with `0` errors; ID tie-breaking added `2,269` errors under frequent disputes.
+
+[**Open live report →**](https://hiddenlif.github.io/LabDataReconciliation/) · [PAPER.md](https://github.com/hiddenlif/LabDataReconciliation/blob/main/PAPER.md)
+
+</td>
+</tr>
+</table>
+
+---
 
 <details>
 <summary><b>RL environment study</b> · How does an agent choose its next diagnostic test?</summary>
 
 <a id="rl-environment-study"></a>
 
-I built a simulated debugging environment. An agent gets three tests to identify a hidden fault or decide the program works. It sees each test result as it goes. Only the final diagnosis earns a reward.
+I built a simulated debugging environment where an agent gets three tests to identify a hidden fault or decide the program works, seeing each test result as it goes. Only the final diagnosis earns a reward.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/debugging-study-dark.svg"><img src="assets/debugging-study-light.svg" alt="Correct diagnoses ranged from 79.8% to 81.2% across three learned policies. The best fixed test set scored 56.4%. An adaptive decision tree scored 81.2%." width="100%"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/debugging-study-dark.svg">
+  <img src="assets/debugging-study-light.svg" alt="Correct diagnoses ranged from 79.8% to 81.2% across three learned policies. The best fixed test set scored 56.4%. An adaptive decision tree scored 81.2%." width="100%">
+</picture>
 
-The strongest learned policy matched the adaptive decision tree at 81.2% to one decimal place. Each training run produced a policy that consistently missed a different fault.
-
-I trained a PyTorch policy with two 64-unit hidden layers and a learned value baseline. For each of three random seeds, I ran 600 Adam updates of 256 episodes on one CPU thread (460,800 training episodes) and evaluated each policy on the same 12,288 held-out episodes.
+The strongest learned policy matched the adaptive decision tree at `81.2%` to one decimal place across `12,288` held-out episodes (`460,800` training episodes per seed on one CPU thread).
 
 </details>
 
-<details>
-<summary><b>More projects</b> · Cell therapy notebooks, virtual labs, and scientific coding tasks</summary>
+<details id="more-projects">
+<summary><b>More projects</b> · Cell therapy notebooks, coding-agent repair, and 9 scientific agent tasks</summary>
 
-### Cell therapy and cytometry
+### Cell therapy, cytometry, and coding-agent tasks
 
-- [Biology Problems](https://github.com/hiddenlif/BiologyProblems) contains six worked notebooks on synthetic cell therapy data. Topics include counting uncertainty and how samples from the same donor can end up on both sides of a train/test split.
-- [Cytometry Gating](https://github.com/hiddenlif/CytometryGating) checks how gates transfer between openCyto and FlowKit on public data. Software transfer is verified; biological accuracy remains unvalidated.
-- [iPSC Bioreactor](https://github.com/hiddenlif/VirtualLabIPSCBioreactor) is a local app for investigating sensor faults and making quality decisions in a simulated stem cell culture.
+- [Lab Data Recovery](https://github.com/hiddenlif/LabDataRecovery): verification-first coding-agent task asking an agent to repair a Python/SQLite application while preserving immutable history.
+- [Biology Problems](https://github.com/hiddenlif/BiologyProblems): six worked notebooks on synthetic cell therapy data, including counting uncertainty and donor split leakage.
+- [Cytometry Gating](https://github.com/hiddenlif/CytometryGating): checks how gates transfer between openCyto and FlowKit on public FCS data.
+- [iPSC Bioreactor](https://github.com/hiddenlif/VirtualLabIPSCBioreactor): local app for investigating sensor faults in a simulated stem cell culture.
 
 ### Scientific tasks for agents
 
-The public repositories include the assignments and starter code. Reference solutions, held-out cases, and graders remain private. These exercises use synthetic data.
+Public repositories include the assignments and starter code; reference solutions, held-out cases, and graders remain private.
 
 | Area | Tasks |
 | :--- | :--- |
@@ -66,4 +192,4 @@ The public repositories include the assignments and starter code. Reference solu
 
 ---
 
-<sub>I drew the header map from cell positions and types in region 49A of the [Schürch et al. dataset](https://doi.org/10.17632/mpjzbtfgfr.1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).</sub>
+<sub>Header spatial map drawn from region 49A of the [Schurch et al. dataset](https://doi.org/10.17632/mpjzbtfgfr.1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).</sub>
