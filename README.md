@@ -67,9 +67,9 @@ On held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (fla
 <td width="50%" valign="top">
 
 ### [`ReviewBurden-v2`](https://github.com/hiddenlif/ReviewBurden-v2)
-**Open peer-review policy &amp; restraint evaluation (`292` packets)**
+**Open peer-review policy &amp; restraint evaluation (`292` packets, `9` models)**
 
-Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Best Qwen model (`14B`) solved all three core edits on `5/30` (`16.7%`) vs. `15/30` for a phrase baseline. Forceful tone flipped `15/30` of `7B` labels, and `14B` abstained `0/22` times when decisive sections were withheld.
+Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 72B` on Modal H100) kept core triples stuck at `5/30` (`16.7%`, trailing a `15/30` phrase baseline), kept tone flips at `9/30`, and left `72B` at `0/22` missing-section abstentions. Frontier models broke that plateau: `Claude Haiku 5.5` hit `94.5%` accuracy (`22/30` triples, `21/22` abstentions), `GPT-5.5` hit `23/30` triples (`10` `2,500`-token length caps), and `Claude Sonnet 5.6` hit **`26/30` triples with `0/30` tone flips, `0/30` order flips, and `100%` quote grounding** (`7` API refusals on one study).
 
 [**Open live report →**](https://hiddenlif.github.io/ReviewBurden-v2/) · [Code](https://github.com/hiddenlif/ReviewBurden-v2) · [Report](https://github.com/hiddenlif/ReviewBurden-v2/blob/main/REPORT-v2.md)
 
