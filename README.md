@@ -1,7 +1,7 @@
 <a href="https://hiddenlif.github.io/"><img src="assets/banner.svg" alt="Kalif Shear: Cell therapy, scientific Python and AI evaluation. Real colorectal tumor spatial map with tumor cells in orange and CD8 T cells in blue." width="100%"></a>
 
 <p align="center">
-  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports + 2 OSS Packages)</b></a> &nbsp;·&nbsp;
+  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports + 3 OSS Packages)</b></a> &nbsp;·&nbsp;
   <a href="#open-source-packages-and-upstream-contributions">Open-Source Packages</a> &nbsp;·&nbsp;
   <a href="#ai-evaluation-safety-and-post-training">AI Evaluation &amp; Post-Training</a> &nbsp;·&nbsp;
   <a href="#scientific-software-and-bioinformatics">Scientific Software</a> &nbsp;·&nbsp;
@@ -23,22 +23,22 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 <tr>
 <td width="50%" valign="top">
 
-### [`inspect-judge-calibration`](https://github.com/hiddenlif/inspect-judge-calibration) (`PyPI v0.2.1`)
+### [`inspect-judge-calibration`](https://github.com/hiddenlif/inspect-judge-calibration) (`PyPI v0.3.0`)
 **Calibrated LLM-as-judge metrics &amp; paired log comparisons for Inspect AI**
 
-Pure NumPy Inspect AI extension shipping four `@metric(scores="unreduced")` estimators (`rogan_gladen`, `rogan_gladen_ci`, `ppi_mean` for PPI/PPI++, and `clustered_bootstrap_ci`) plus paired `EvalLog` comparisons (`compare_eval_logs`, exact McNemar, paired clustered bootstrap, and Holm-Bonferroni). `19/19` tests across Python `3.11-3.13` (`pytest`, `ruff`, `mypy --strict`) with PyPI Trusted Publishing. Submitted to [`UKGovernmentBEIS/inspect_ai#7754`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754) (automated `gate` check passed).
+Pure NumPy Inspect AI extension shipping six `@metric(scores="unreduced")` estimators (`rogan_gladen`, `rogan_gladen_ci`, `ppi_mean` for PPI/PPI++, `stratified_rogan_gladen`, `stratified_ppi_mean`, and `clustered_bootstrap_ci`), paired `EvalLog` comparisons (`compare_eval_logs`, exact McNemar, Holm-Bonferroni), and saved-log checks (`analyze_eval_log_diagnostics`). `81/81` tests across Python `3.11-3.13` (`pytest`, `ruff`, `mypy --strict`) with PyPI Trusted Publishing. Submitted to [`UKGovernmentBEIS/inspect_ai#7754`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754) (automated `gate` check passed).
 
 [**PyPI package ↗**](https://pypi.org/project/inspect-judge-calibration/) · [Code](https://github.com/hiddenlif/inspect-judge-calibration) · [Inspect AI PR #7754](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754)
 
 </td>
 <td width="50%" valign="top">
 
-### [`inspect-medmcqa`](https://github.com/hiddenlif/inspect-medmcqa) &amp; [`huggingface/trl#9311`](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
-**Inspect Evals Register medical benchmark (`4,183` items) &amp; TRL GRPO gradient analysis**
+### [`eval-preflight`](https://github.com/hiddenlif/eval-preflight), [`inspect-medmcqa`](https://github.com/hiddenlif/inspect-medmcqa) &amp; [`trl#9311`](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
+**Offline eval pre-flight CLI (`99` tests), MedMCQA (`4,183` items) &amp; TRL GRPO analysis**
 
-Implemented MedMCQA (Pal et al., CHIL 2022) pinned to `openlifescienceai/medmcqa` (`91c6572c`, `4,183` validation items across `21` medical subjects, green CI on Python `3.11-3.13`). Full-split runs (`0` retries): `Claude Haiku 5.5` `78.77%` (`3,295/4,183`) vs. `GPT-5.5` `87.23%` (`3,649/4,183`), `+8.46 pp` (`McNemar p = 5.18e-48`); subject-clustered SE widened `3.4x` (`0.58` to `2.00 pp`). Separately reproduced `huggingface/trl#9311` across all `8` GRPO `loss_type` variants (`6/8` leak nonzero gradients to rejected `token_mask` positions) and verified the straight-through sequence-ratio fix.
+Built [`eval-preflight`](https://github.com/hiddenlif/eval-preflight) (`99/99` tests, green CI across Python `3.11-3.13`) to audit Inspect `.eval` logs and JSONL runs offline for truncation contamination, cluster-variance inflation, partial-input shortcuts, verbosity bias, and dual-grader disagreement (`PASS/WARN/FAIL/NOT RUN` + HTML/JSON). Built `inspect-medmcqa` (`4,183` items: `Claude Haiku 5.5` `78.77%` vs. `GPT-5.5` `87.23%`, `+8.46 pp`, subject-clustered SE `3.4x` wider), and reproduced `huggingface/trl#9311` across all `8` GRPO `loss_type` variants (`6/8` leak nonzero gradients to rejected `token_mask` positions).
 
-[**MedMCQA repo ↗**](https://github.com/hiddenlif/inspect-medmcqa) · [TRL #9311 analysis](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
+[**eval-preflight ↗**](https://github.com/hiddenlif/eval-preflight) · [MedMCQA](https://github.com/hiddenlif/inspect-medmcqa) · [TRL #9311](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
 
 </td>
 </tr>
