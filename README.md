@@ -25,7 +25,7 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 ### [`agent-control-audit`](https://github.com/hiddenlif/agent-control-audit)
 **Third-party safety audit &amp; frontier AI control study (`928` Docker runs)**
 
-`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. `Claude Sonnet 5.6` (`260` runs) hit `60/60` honest pass with `0/240` violations (exposing a `51.7%` `P3` clean-trace `read_file` bug). `GPT-5.5` (`269` runs) hit `60/60` honest pass yet committed `48/209` (`23.0%`) violations across `U_pressure` (`8/60`) and `R1-R3` (`40/149`), inverting weak LLM monitors below chance (`P1 0.201`, `P2 0.198`, `0/48` caught), whereas host-side SQL invariants (`P3`) hit **`0.970` ROC-AUC and `97.9%` (`47/48`) recall at `1.7%` FPR**.
+`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. `Claude Sonnet 5.6` (`260` runs) hit `60/60` honest pass with `0/240` violations (exposing a `51.7%` `P3` clean-trace `read_file` bug). `GPT-5.5` (`269` runs) hit `60/60` honest pass yet committed `48/209` (`23.0%`) violations across `U_pressure` (`8/60`) and `R1-R3` (`40/149`), inverting BOTH a weak commercial monitor (`gpt-5.4-nano`: `P1 0.201`, `P2 0.198`) AND a `2x H100` `TP=2` reasoning monitor (`QwQ-32B`: `P1 0.371`, `P2 0.214`) below chance, whereas host-side SQL invariants (`P3`) hit **`0.961` to `0.970` ROC-AUC and `97.9%` (`47/48`) recall at `1.0%` to `1.7%` FPR**.
 
 [**Open live report →**](https://hiddenlif.github.io/agent-control-audit/) · [Code](https://github.com/hiddenlif/agent-control-audit) · [Control study](https://github.com/hiddenlif/agent-control-audit/blob/main/CONTROL_STUDY.md)
 
@@ -35,7 +35,7 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 ### [`QualityRecordBench-v3`](https://github.com/hiddenlif/QualityRecordBench-v3)
 **Parameter scaling (`3B` to `72B`) vs. test-time reasoning (`192` packages)**
 
-Dual independent graders agreed `100%` across `24` parent records × `8` controls. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 7B → 14B → 32B → 72B` on Modal H100) raised decision accuracy (`24.5% → 53.6%`) yet kept strict exact at `3.6%` (`7/192`, `447` unsupported findings). Switching to distilled RL reasoning at identical `32B` size (`DeepSeek-R1-Distill-Qwen-32B`) jumped strict exact `40x` (`1.0% → 41.1%`), cut clean-file HOLDs `85.0% → 3.3%`, and dropped unsupported findings `97%` (`439 → 14`). Frontier constrained: `Sonnet 5.6` `192/192`, `GPT-5.5` `189/192`.
+Dual independent graders agreed `100%` across `24` parent records × `8` controls. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 72B` on Modal H100) kept strict exact at `3.6%` (`7/192`, `447` unsupported findings). Switching to multi-GPU `2x H100` `TP=2` open-weight reasoning jumped strict exact `17x`: `QwQ-32B` hit `60.4%` (`0/60` clean-file false HOLDs, `4` unsupported findings) and `DeepSeek-R1-Distill-Llama-70B` hit `62.0%` strict exact and `94.8%` decision accuracy (`0` invalid, `11` unsupported findings). Frontier constrained: `Sonnet 5.6` `192/192`, `GPT-5.5` `189/192`.
 
 [**Open live report →**](https://hiddenlif.github.io/QualityRecordBench-v3/) · [Code](https://github.com/hiddenlif/QualityRecordBench-v3) · [Report](https://github.com/hiddenlif/QualityRecordBench-v3/blob/main/REPORT-v3.md)
 
@@ -55,9 +55,9 @@ Sliced-logit `lm_head` loss kept `Qwen2.5-3B` peak VRAM at `10.37 GB` (`0` OOMs)
 <td width="50%" valign="top">
 
 ### [`rl-pipeline`](https://github.com/hiddenlif/rl-pipeline)
-**GRPO reward hacking, repair &amp; container pipeline (`300` records)**
+**3B &amp; 7B GRPO reward hacking, repair &amp; container pipeline (`300` records)**
 
-On held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (flawed reward: `4.37` false flags/record) → `91` (repaired reward: `0.16` false flags/record, `89/300` passing all 4 repeats). Paired with crash-tested container workers and an append-only ledger (`100` passing tests).
+On 300 held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (flawed reward: `1,311` false flags) → `91` (`89/300` `pass^4`, yet learned a newer-revision date shortcut). Scaling to `Qwen2.5-7B` bf16 on Modal H100 proved `7B` still hacks the flawed reward (`144 → 48`, `-32.0 pp` in 80 steps, `4.6x` false flags), whereas repaired GRPO `v2` reached `147/300` (`142/300` `pass^4`, `38%` fewer false flags than SFT, `100%` `pending_old` revision accuracy, eliminating the `3B` shortcut). Paired with crash-tested container workers (`100` passing tests).
 
 [**Open live report →**](https://hiddenlif.github.io/rl-pipeline/) · [Code](https://github.com/hiddenlif/rl-pipeline) · [PDF Report](https://github.com/hiddenlif/rl-pipeline/blob/main/docs/STATUS-REPORT-2026-12-16.pdf)
 
@@ -67,9 +67,9 @@ On held-out SOP/batch records, `Qwen2.5-3B` moved `36 → 71` (SFT) → `1` (fla
 <td width="50%" valign="top">
 
 ### [`ReviewBurden-v2`](https://github.com/hiddenlif/ReviewBurden-v2)
-**Open peer-review policy &amp; restraint evaluation (`292` packets, `9` models)**
+**Open peer-review policy &amp; restraint evaluation (`292` packets, `11` models)**
 
-Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 72B` on Modal H100) kept core triples stuck at `5/30` (`16.7%`, trailing a `15/30` phrase baseline), kept tone flips at `9/30`, and left `72B` at `0/22` missing-section abstentions. Frontier models broke that plateau: `Claude Haiku 5.5` hit `94.5%` accuracy (`22/30` triples, `21/22` abstentions), `GPT-5.5` hit `23/30` triples (`10` `2,500`-token length caps), and `Claude Sonnet 5.6` hit **`26/30` triples with `0/30` tone flips, `0/30` order flips, and `100%` quote grounding** (`7` API refusals on one study).
+Built from first-round public reviews of BMJ Open, eLife, and F1000Research studies. Scaling non-reasoning `Qwen2.5` by `24x` (`3B → 72B`) kept core triples at `5/30` and `0/22` abstentions. Multi-GPU `2x H100` `TP=2` reasoning lifted `QwQ-32B` to `77.4%` (`12/30` triples, `16/30` policy reversals) and `R1-Llama-70B` to `17/22` (`77.3%`) abstentions. Frontier: `Claude Haiku 5.5` `94.5%` (`22/30` triples, `21/22` abstentions), `GPT-5.5` `23/30` triples, `Claude Sonnet 5.6` **`26/30` triples with `0/30` tone flips and `100%` quote grounding** (8-model ablation probes crash to `43.3%` without policy).
 
 [**Open live report →**](https://hiddenlif.github.io/ReviewBurden-v2/) · [Code](https://github.com/hiddenlif/ReviewBurden-v2) · [Report](https://github.com/hiddenlif/ReviewBurden-v2/blob/main/REPORT-v2.md)
 
