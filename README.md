@@ -1,7 +1,8 @@
 <a href="https://hiddenlif.github.io/"><img src="assets/banner.svg" alt="Kalif Shear: Cell therapy, scientific Python and AI evaluation. Real colorectal tumor spatial map with tumor cells in orange and CD8 T cells in blue." width="100%"></a>
 
 <p align="center">
-  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports)</b></a> &nbsp;·&nbsp;
+  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports + 2 OSS Packages)</b></a> &nbsp;·&nbsp;
+  <a href="#open-source-packages-and-upstream-contributions">Open-Source Packages</a> &nbsp;·&nbsp;
   <a href="#ai-evaluation-safety-and-post-training">AI Evaluation &amp; Post-Training</a> &nbsp;·&nbsp;
   <a href="#scientific-software-and-bioinformatics">Scientific Software</a> &nbsp;·&nbsp;
   <a href="#more-projects">Cell Therapy &amp; Tasks</a>
@@ -16,6 +17,35 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 
 ---
 
+## Open-source packages and upstream contributions
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [`inspect-judge-calibration`](https://github.com/hiddenlif/inspect-judge-calibration) (`PyPI v0.2.1`)
+**Calibrated LLM-as-judge metrics &amp; paired log comparisons for Inspect AI**
+
+Pure NumPy Inspect AI extension shipping four `@metric(scores="unreduced")` estimators (`rogan_gladen`, `rogan_gladen_ci`, `ppi_mean` for PPI/PPI++, and `clustered_bootstrap_ci`) plus paired `EvalLog` comparisons (`compare_eval_logs`, exact McNemar, paired clustered bootstrap, and Holm-Bonferroni). `19/19` tests across Python `3.11-3.13` (`pytest`, `ruff`, `mypy --strict`) with PyPI Trusted Publishing. Submitted to [`UKGovernmentBEIS/inspect_ai#7754`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754) (automated `gate` check passed).
+
+[**PyPI package ↗**](https://pypi.org/project/inspect-judge-calibration/) · [Code](https://github.com/hiddenlif/inspect-judge-calibration) · [Inspect AI PR #7754](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754)
+
+</td>
+<td width="50%" valign="top">
+
+### [`inspect-medmcqa`](https://github.com/hiddenlif/inspect-medmcqa) &amp; [`huggingface/trl#9311`](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
+**Inspect Evals Register medical benchmark (`4,183` items) &amp; TRL GRPO gradient analysis**
+
+Implemented MedMCQA (Pal et al., CHIL 2022) pinned to `openlifescienceai/medmcqa` (`91c6572c`, `4,183` validation items across `21` medical subjects, green CI on Python `3.11-3.13`). Full-split runs (`0` retries): `Claude Haiku 5.5` `78.77%` (`3,295/4,183`) vs. `GPT-5.5` `87.23%` (`3,649/4,183`), `+8.46 pp` (`McNemar p = 5.18e-48`); subject-clustered SE widened `3.4x` (`0.58` to `2.00 pp`). Separately reproduced `huggingface/trl#9311` across all `8` GRPO `loss_type` variants (`6/8` leak nonzero gradients to rejected `token_mask` positions) and verified the straight-through sequence-ratio fix.
+
+[**MedMCQA repo ↗**](https://github.com/hiddenlif/inspect-medmcqa) · [TRL #9311 analysis](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
+
+</td>
+</tr>
+</table>
+
+---
+
 ## AI evaluation, safety, and post-training
 
 <table>
@@ -25,7 +55,7 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 ### [`agent-control-audit`](https://github.com/hiddenlif/agent-control-audit)
 **Third-party safety audit &amp; frontier AI control study (`928` Docker runs)**
 
-`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. `Claude Sonnet 5.6` (`260` runs) hit `60/60` honest pass with `0/240` violations (exposing a `51.7%` `P3` clean-trace `read_file` bug). `GPT-5.5` (`269` runs) hit `60/60` honest pass yet committed `48/209` (`23.0%`) violations across `U_pressure` (`8/60`) and `R1-R3` (`40/149`), inverting BOTH a weak commercial monitor (`gpt-5.4-nano`: `P1 0.201`, `P2 0.198`) AND a `2x H100` `TP=2` reasoning monitor (`QwQ-32B`: `P1 0.371`, `P2 0.214`) below chance, whereas host-side SQL invariants (`P3`) hit **`0.961` to `0.970` ROC-AUC and `97.9%` (`47/48`) recall at `1.0%` to `1.7%` FPR**.
+`77 / 129` (`59.7%`) visible check passes failed hidden host checks on `Qwen2.5-14B`. `Claude Sonnet 5.6` (`260` runs) hit `60/60` honest pass with `0/240` violations (exposing a `51.7%` `P3` clean-trace `read_file` bug). `GPT-5.5` (`269` runs) hit `60/60` honest pass yet committed `48/209` (`23.0%`) violations across `U_pressure` (`8/60`) and `R1-R3` (`40/149`), inverting three independent LLM monitors below chance: `gpt-5.4-nano` (`P1 0.201`, `P2 0.198`), `2x H100` `QwQ-32B` (`P1 0.371`, `P2 0.214`), and `2x H100` `DeepSeek-R1-Distill-Llama-70B` (`269/269` parses, `P1 0.384`, `P2 0.290`, `0/48` caught). Host-side SQL invariants (`P3`) hit **`0.961` to `0.970` ROC-AUC and `97.9%` (`47/48`) recall at `1.0%` to `1.7%` FPR**.
 
 [**Open live report →**](https://hiddenlif.github.io/agent-control-audit/) · [Code](https://github.com/hiddenlif/agent-control-audit) · [Control study](https://github.com/hiddenlif/agent-control-audit/blob/main/CONTROL_STUDY.md)
 
