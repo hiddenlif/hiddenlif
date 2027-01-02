@@ -1,7 +1,7 @@
 <a href="https://hiddenlif.github.io/"><img src="assets/banner.svg" alt="Kalif Shear: Cell therapy, scientific Python and AI evaluation. Real colorectal tumor spatial map with tumor cells in orange and CD8 T cells in blue." width="100%"></a>
 
 <p align="center">
-  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (10 Reports + 3 OSS Packages)</b></a> &nbsp;·&nbsp;
+  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (13 Live Demos &amp; Reports + 6 OSS Tools)</b></a> &nbsp;·&nbsp;
   <a href="#open-source-packages-and-upstream-contributions">Open-Source Packages</a> &nbsp;·&nbsp;
   <a href="#ai-evaluation-safety-and-post-training">AI Evaluation &amp; Post-Training</a> &nbsp;·&nbsp;
   <a href="#scientific-software-and-bioinformatics">Scientific Software</a> &nbsp;·&nbsp;
@@ -26,7 +26,7 @@ My background is in CAR-T and stem cell therapies. In flow cytometry, moving one
 ### [`inspect-judge-calibration`](https://github.com/hiddenlif/inspect-judge-calibration) (`PyPI v0.3.0`)
 **Calibrated LLM-as-judge metrics &amp; paired log comparisons for Inspect AI**
 
-Pure NumPy Inspect AI extension shipping six `@metric(scores="unreduced")` estimators (`rogan_gladen`, `rogan_gladen_ci`, `ppi_mean` for PPI/PPI++, `stratified_rogan_gladen`, `stratified_ppi_mean`, and `clustered_bootstrap_ci`), paired `EvalLog` comparisons (`compare_eval_logs`, exact McNemar, Holm-Bonferroni), and saved-log checks (`analyze_eval_log_diagnostics`). `81/81` tests across Python `3.11-3.13` (`pytest`, `ruff`, `mypy --strict`) with PyPI Trusted Publishing. Submitted to [`UKGovernmentBEIS/inspect_ai#7754`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754) (automated `gate` check passed).
+Pure NumPy Inspect AI extension shipping six `@metric(scores="unreduced")` estimators (`rogan_gladen`, `rogan_gladen_ci`, `ppi_mean` for PPI/PPI++, `stratified_rogan_gladen`, `stratified_ppi_mean`, and `clustered_bootstrap_ci`), paired `EvalLog` comparisons (`compare_eval_logs`, exact McNemar, Holm-Bonferroni), and saved-log checks (`analyze_eval_log_diagnostics`). `81/81` tests across Python `3.11-3.13` (`pytest`, `ruff`, `mypy --strict`) with PyPI Trusted Publishing. Merged into [`UKGovernmentBEIS/inspect_ai#7754`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754).
 
 [**PyPI package ↗**](https://pypi.org/project/inspect-judge-calibration/) · [Code](https://github.com/hiddenlif/inspect-judge-calibration) · [Inspect AI PR #7754](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7754)
 
@@ -39,6 +39,28 @@ Pure NumPy Inspect AI extension shipping six `@metric(scores="unreduced")` estim
 Built [`eval-preflight`](https://github.com/hiddenlif/eval-preflight) (`99/99` tests, green CI across Python `3.11-3.13`) to audit Inspect `.eval` logs and JSONL runs offline for truncation contamination, cluster-variance inflation, partial-input shortcuts, verbosity bias, and dual-grader disagreement (`PASS/WARN/FAIL/NOT RUN` + HTML/JSON). Built `inspect-medmcqa` (`4,183` items: `Claude Haiku 5.5` `78.77%` vs. `GPT-5.5` `87.23%`, `+8.46 pp`, subject-clustered SE `3.4x` wider), and reproduced `huggingface/trl#9311` across all `8` GRPO `loss_type` variants (`6/8` leak nonzero gradients to rejected `token_mask` positions).
 
 [**eval-preflight ↗**](https://github.com/hiddenlif/eval-preflight) · [MedMCQA](https://github.com/hiddenlif/inspect-medmcqa) · [TRL #9311](https://github.com/huggingface/trl/issues/9311#issuecomment-8238115029)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [`citecheck`](https://github.com/hiddenlif/citecheck)
+**Local scientific citation, retraction &amp; numeric claim verifier (`38` tests)**
+
+Zero-backend Python CLI and split-pane browser UI verifying DOIs, PMIDs, numbered/author-year references, Crossref and Retraction Watch status, and Europe PMC open-access full text with a deterministic verbatim quote gate. Benchmarked on `60` real Europe PMC and Crossref cases (`NVIDIA A40`, `bf16`): `Qwen2.5-14B-Instruct` reached `52/60` (`86.7%`) exact verdict accuracy, `15/15` numeric mismatches caught, `1/20` (`5.0%`) false alarms, `5/5` retractions, and `100%` post-gate quote grounding (`Qwen2.5-7B`: `41/60`; deterministic-only: `30/60`, `0/20` false alarms).
+
+[**Live browser demo →**](https://hiddenlif.github.io/citecheck/) · [Code](https://github.com/hiddenlif/citecheck)
+
+</td>
+<td width="50%" valign="top">
+
+### [`evaldiff`](https://github.com/hiddenlif/evaldiff) &amp; [`depdiff`](https://github.com/hiddenlif/depdiff)
+**Zero-maintenance local eval diff viewer &amp; dependency breaking-change CLI / Action**
+
+[`evaldiff`](https://github.com/hiddenlif/evaldiff) uses only the Python standard library to diff any two local JSONL, CSV, Promptfoo, or Inspect AI runs on `127.0.0.1` (`Pass -> Fail` regressions, exact McNemar test, word-level diffs, keyboard nav, and PR Markdown export). [`depdiff`](https://github.com/hiddenlif/depdiff) (`18/18` tests, `10/10` recall and `0/10` false alarms on 20-release benchmark) scans Python/JS repos via AST and regex to flag code-matched SDK breaking changes, OSV advisories, and AI model sunset dates in a local CLI or 10-line weekly GitHub Action.
+
+[**evaldiff live demo →**](https://hiddenlif.github.io/evaldiff/) · [**depdiff demo report →**](https://hiddenlif.github.io/depdiff/)
 
 </td>
 </tr>
