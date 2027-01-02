@@ -1,7 +1,7 @@
 <a href="https://hiddenlif.github.io/"><img src="assets/banner.svg" alt="Kalif Shear: Cell therapy, scientific Python and AI evaluation. Real colorectal tumor spatial map with tumor cells in orange and CD8 T cells in blue." width="100%"></a>
 
 <p align="center">
-  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (13 Live Demos &amp; Reports + 6 OSS Tools)</b></a> &nbsp;·&nbsp;
+  <a href="https://hiddenlif.github.io/"><b>Live Interactive Portfolio Archive (14 Live Demos &amp; Reports + 7 OSS Tools)</b></a> &nbsp;·&nbsp;
   <a href="#open-source-packages-and-upstream-contributions">Open-Source Packages</a> &nbsp;·&nbsp;
   <a href="#ai-evaluation-safety-and-post-training">AI Evaluation &amp; Post-Training</a> &nbsp;·&nbsp;
   <a href="#scientific-software-and-bioinformatics">Scientific Software</a> &nbsp;·&nbsp;
@@ -45,22 +45,44 @@ Built [`eval-preflight`](https://github.com/hiddenlif/eval-preflight) (`99/99` t
 <tr>
 <td width="50%" valign="top">
 
-### [`citecheck`](https://github.com/hiddenlif/citecheck)
-**Local scientific citation, retraction &amp; numeric claim verifier (`38` tests)**
+### [`citecheck`](https://github.com/hiddenlif/citecheck) (`v0.2.0`)
+**Local scientific citation, retraction &amp; numeric claim verifier (`47` tests)**
 
-Zero-backend Python CLI and split-pane browser UI verifying DOIs, PMIDs, numbered/author-year references, Crossref and Retraction Watch status, and Europe PMC open-access full text with a deterministic verbatim quote gate. Benchmarked on `60` real Europe PMC and Crossref cases (`NVIDIA A40`, `bf16`): `Qwen2.5-14B-Instruct` reached `52/60` (`86.7%`) exact verdict accuracy, `15/15` numeric mismatches caught, `1/20` (`5.0%`) false alarms, `5/5` retractions, and `100%` post-gate quote grounding (`Qwen2.5-7B`: `41/60`; deterministic-only: `30/60`, `0/20` false alarms).
+Zero-backend Python CLI and split-pane browser UI reading Markdown, Word (`.docx`), and LaTeX (`.tex` + `.bib`) drafts directly, verifying Crossref/Retraction Watch status and Europe PMC open-access full text with a deterministic verbatim quote gate and single-file `--html-out` reports. Benchmarked on `60` real Europe PMC and Crossref cases (`NVIDIA A40`, `bf16`): `Qwen2.5-14B-Instruct` hit `52/60` (`86.7%`) exact verdict accuracy, `15/15` numeric mismatches caught, `1/20` (`5.0%`) false alarms, `5/5` retractions, and `100%` post-gate quote grounding.
 
 [**Live browser demo →**](https://hiddenlif.github.io/citecheck/) · [Code](https://github.com/hiddenlif/citecheck)
 
 </td>
 <td width="50%" valign="top">
 
-### [`evaldiff`](https://github.com/hiddenlif/evaldiff) &amp; [`depdiff`](https://github.com/hiddenlif/depdiff)
-**Zero-maintenance local eval diff viewer &amp; dependency breaking-change CLI / Action**
+### [`evaldiff`](https://github.com/hiddenlif/evaldiff) (`v0.2.0`) &amp; [`depdiff`](https://github.com/hiddenlif/depdiff) (`v0.2.0`)
+**Zero-maintenance local eval diff viewer (`195` tests) &amp; breaking-change CLI / Action (`28` tests)**
 
-[`evaldiff`](https://github.com/hiddenlif/evaldiff) uses only the Python standard library to diff any two local JSONL, CSV, Promptfoo, or Inspect AI runs on `127.0.0.1` (`Pass -> Fail` regressions, exact McNemar test, word-level diffs, keyboard nav, and PR Markdown export). [`depdiff`](https://github.com/hiddenlif/depdiff) (`18/18` tests, `10/10` recall and `0/10` false alarms on 20-release benchmark) scans Python/JS repos via AST and regex to flag code-matched SDK breaking changes, OSV advisories, and AI model sunset dates in a local CLI or 10-line weekly GitHub Action.
+[`evaldiff`](https://github.com/hiddenlif/evaldiff) uses only the Python standard library to diff Inspect `.eval` zip logs, `lm-eval` JSONL, Harbor trial dirs, CSV, and Promptfoo runs on `127.0.0.1` (`Pass -> Fail` regressions, exact McNemar p-value, word diffs, and PR Markdown CI checks). [`depdiff`](https://github.com/hiddenlif/depdiff) (`10/10` recall, `0/10` false alarms on 20-release benchmark) parses `pyproject.toml`, `poetry.lock`, `uv.lock`, `package.json`, `pnpm-lock.yaml`, and `yarn.lock` plus AST/regex code imports and AI model sunset dates in a local CLI or weekly GitHub Action.
 
 [**evaldiff live demo →**](https://hiddenlif.github.io/evaldiff/) · [**depdiff demo report →**](https://hiddenlif.github.io/depdiff/)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [`cgt-trial-diff`](https://github.com/hiddenlif/cgt-trial-diff)
+**Self-updating weekly Cell &amp; Gene Therapy ClinicalTrials.gov tracker (`485` trials)**
+
+Pure Python stdlib pipeline (`27/27` tests) that runs every Monday on GitHub Actions ($0/month), snapshots active industry-sponsored Phase 1 to 3 cell and gene therapy trials from the official ClinicalTrials.gov v2 API (`304` CAR-T, `53` NK, `38` Gene-Edited/HSC, `29` TCR-T, `28` TIL), computes deterministic materiality diffs (status transitions, enrollment shifts, completion delays, endpoint edits), and rebuilds a searchable static dashboard and RSS 2.0 feed.
+
+[**Live tracker →**](https://hiddenlif.github.io/cgt-trial-diff/) · [RSS feed](https://hiddenlif.github.io/cgt-trial-diff/feed.xml) · [Code](https://github.com/hiddenlif/cgt-trial-diff)
+
+</td>
+<td width="50%" valign="top">
+
+### [`inspect-medmcqa`](https://github.com/hiddenlif/inspect-medmcqa) Register Submission
+**`4,183`-item clinical benchmark submitted to [`UKGovernmentBEIS/inspect_evals#3108`](https://github.com/UKGovernmentBEIS/inspect_evals/issues/3108)**
+
+Pinned to `openlifescienceai/medmcqa` (`91c6572c`) with full-split `0`-retry baselines (`Claude Haiku 5.5` `78.77%` vs. `GPT-5.5` `87.23%`, `+8.46 pp`, McNemar `p = 5.18e-48`; subject-clustered SE `3.4x` wider) submitted via the official Inspect Evals Register.
+
+[**Register issue #3108 ↗**](https://github.com/UKGovernmentBEIS/inspect_evals/issues/3108) · [Code](https://github.com/hiddenlif/inspect-medmcqa)
 
 </td>
 </tr>
